@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>F&amp;F Air — Fly Dhaka &amp; Beyond | made by Farshid,F&amp;F</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      --bg-deep: #040b18;
+      --bg-navy: #091a36;
+      --card: rgba(11, 26, 52, 0.88);
+      --card-light: #ffffff;
+      --border: rgba(56, 189, 248, 0.28);
+      --sky: #38bdf8;
+      --gold: #facc15;
+      --amber: #f59e0b;
+      --emerald: #10b981;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-deep);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(4, 11, 24, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-weight: 900;
+      font-size: 1.12rem;
+      letter-spacing: 0.05em;
+    }
+    .pill-gold {
+      background: linear-gradient(90deg, var(--amber), var(--gold));
+      color: #1c1917;
+      font-size: 0.68rem;
+      font-weight: 900;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.1rem;
+      align-items: center;
+      font-size: 0.88rem;
+    }
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .hero {
+      position: relative;
+      padding: 3.25rem 1.25rem 4rem;
+      background:
+        radial-gradient(circle at 80% 18%, rgba(56, 189, 248, 0.32), transparent 46%),
+        radial-gradient(circle at 18% 25%, rgba(250, 204, 21, 0.16), transparent 42%),
+        linear-gradient(165deg, #040b18 0%, #0a2347 65%, #06142c 100%);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .runway-glow {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, var(--sky), var(--gold), var(--sky), transparent);
+      opacity: 0.75;
+    }
+    .plane-fly {
+      position: absolute;
+      top: 18%;
+      font-size: 1.6rem;
+      opacity: 0.35;
+      pointer-events: none;
+      animation: flyAcross 14s linear infinite;
+    }
+    @keyframes flyAcross {
+      from { transform: translate(-10vw, 18px) rotate(-4deg); }
+      to { transform: translate(110vw, -26px) rotate(-4deg); }
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+    .top-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.85rem;
+    }
+    .credit-badge {
+      display: inline-block;
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(250, 204, 21, 0.5);
+      color: var(--gold);
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+    .clock-badge {
+      display: inline-block;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    h1 {
+      margin: 0 0 0.55rem;
+      font-size: clamp(2.2rem, 5.8vw, 3.8rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+      background: linear-gradient(90deg, #ffffff 0%, #bae6fd 50%, #facc15 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-sub {
+      margin: 0 0 1.85rem;
+      max-width: 640px;
+      color: #cbd5e1;
+      font-size: 1.03rem;
+    }
+    .search-panel {
+      background: rgba(7, 18, 38, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 20px;
+      padding: 1.35rem;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+      display: grid;
+      gap: 0.9rem;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0.75rem;
+      align-items: end;
+    }
+    .col-2 { grid-column: span 2; }
+    label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #7dd3fc;
+      margin-bottom: 0.32rem;
+    }
+    select, input {
+      width: 100%;
+      padding: 0.74rem 0.8rem;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      background: #0f2344;
+      color: #ffffff;
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+    select:focus, input:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+    .btn {
+      border: none;
+      border-radius: 11px;
+      padding: 0.82rem 1.25rem;
+      font-size: 0.92rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 0.14s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-gold {
+      background: linear-gradient(90deg, var(--amber), var(--gold));
+      color: #1c1917;
+    }
+    .btn-sky {
+      background: var(--sky);
+      color: #040b18;
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #f8fafc;
+    }
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 2.25rem 1.25rem 3.5rem;
+      display: grid;
+      gap: 2.25rem;
+    }
+    section.panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.65rem 1.4rem;
+      backdrop-filter: blur(10px);
+    }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.1rem;
+    }
+    h2 {
+      margin: 0;
+      font-size: 1.42rem;
+      color: #ffffff;
+    }
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .flight-card {
+      background: rgba(5, 13, 28, 0.82);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 16px;
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.9rem;
+    }
+    .flight-card.featured {
+      border: 2px solid var(--gold);
+      background: linear-gradient(160deg, rgba(245, 158, 11, 0.14), rgba(5, 13, 28, 0.92));
+    }
+    .flight-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #7dd3fc;
+    }
+    .route-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin: 0.45rem 0;
+    }
+    .airport-code {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: #ffffff;
+    }
+    .flight-line {
+      flex: 1;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      border-bottom: 1px dashed rgba(148, 163, 184, 0.4);
+      padding-bottom: 0.25rem;
+    }
+    .meta {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+      padding-top: 0.8rem;
+    }
+    .fare {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--gold);
+    }
+    /* Seat Picker Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 15, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      place-items: center;
+      padding: 1rem;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      background: #0a1933;
+      border: 1px solid var(--sky);
+      border-radius: 20px;
+      padding: 1.4rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .seat-legend {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      margin: 0.6rem 0 0.9rem;
+    }
+    .seat-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.45rem;
+      background: #050d1c;
+      padding: 0.9rem;
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      margin-bottom: 1rem;
+    }
+    .seat-btn {
+      padding: 0.55rem 0;
+      border-radius: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      background: rgba(56, 189, 248, 0.12);
+      color: #e0f2fe;
+      font-weight: 800;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .seat-btn.taken {
+      background: rgba(148, 163, 184, 0.12);
+      border-color: rgba(148, 163, 184, 0.2);
+      color: #475569;
+      cursor: not-allowed;
+    }
+    .seat-btn.selected {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #1c1917;
+    }
+    .aisle {
+      display: grid;
+      place-items: center;
+      font-size: 0.72rem;
+      color: #475569;
+      font-weight: 700;
+    }
+    /* Boarding Pass */
+    .pass-card {
+      background: linear-gradient(135deg, #091d3e 0%, #050f22 100%);
+      border: 2px dashed rgba(250, 204, 21, 0.75);
+      border-radius: 18px;
+      padding: 1.4rem;
+      display: none;
+    }
+    .pass-card.show { display: block; }
+    .bp-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin: 1rem 0;
+    }
+    .bp-item {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 0.65rem 0.75rem;
+    }
+    .bp-lbl {
+      font-size: 0.68rem;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .bp-val {
+      font-size: 0.98rem;
+      font-weight: 900;
+      color: #fef08a;
+      margin-top: 0.15rem;
+    }
+    .barcode {
+      height: 36px;
+      border-radius: 8px;
+      background: repeating-linear-gradient(
+        90deg,
+        #f8fafc 0 3px,
+        transparent 3px 6px,
+        #f8fafc 6px 8px,
+        transparent 8px 13px,
+        #f8fafc 13px 17px,
+        transparent 17px 21px
+      );
+      opacity: 0.85;
+    }
+    /* Status Table & Fleet */
+    .board-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    .board-table th, .board-table td {
+      text-align: left;
+      padding: 0.72rem 0.65rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    .board-table th {
+      color: #7dd3fc;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .status-pill {
+      display: inline-block;
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+    .st-boarding { background: rgba(250, 204, 21, 0.2); color: var(--gold); }
+    .st-ontime { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+    .fleet-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .saved-list {
+      display: grid;
+      gap: 0.65rem;
+    }
+    .saved-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      background: rgba(5, 13, 28, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 12px;
+      padding: 0.75rem 1rem;
+      font-size: 0.88rem;
+    }
+    footer {
+      text-align: center;
+      padding: 0 1.25rem 2.5rem;
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    @media print {
+      nav, .hero, #flights, #status-board, #fleet, #saved-trips, footer, .no-print { display: none !important; }
+      body { background: #ffffff; color: #000000; }
+      .pass-card { display: block !important; border: 2px solid #000000; background: #ffffff; color: #000000; }
+      .bp-val { color: #000000; }
+    }
+    @media (max-width: 860px) {
+      .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .col-2 { grid-column: span 1; }
+      .results-grid, .fleet-grid { grid-template-columns: 1fr; }
+      .bp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="brand">
+      <span>&#9992; F&amp;F AIR</span>
+      <span class="pill-gold">Fictional Airline</span>
+    </div>
+    <div class="nav-links">
+      <a href="#flights">Flights</a>
+      <a href="#status-board">Live Board</a>
+      <a href="#fleet">Fleet</a>
+      <a href="#saved-trips">My Passes</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="plane-fly" aria-hidden="true">&#9992;</div>
+    <div class="runway-glow" aria-hidden="true"></div>
+
+    <div class="hero-inner">
+      <div class="top-meta">
+        <span class="credit-badge">made by Farshid,F&amp;F</span>
+        <span id="dhaka-clock" class="clock-badge">Dhaka Time: --:--</span>
+      </div>
+
+      <h1>Fly Dhaka &amp; Beyond with F&amp;F Air</h1>
+      <p class="hero-sub">
+        Search domestic and international sample routes, pick your cabin seat on the interactive seat map, and print or save your pretend boarding pass.
+      </p>
+
+      <form id="search-form" class="search-panel">
+        <div class="form-grid">
+          <div>
+            <label for="from">From</label>
+            <select id="from">
+              <option value="DAC">Dhaka (DAC)</option>
+              <option value="CGP">Chattogram (CGP)</option>
+              <option value="CXB">Cox's Bazar (CXB)</option>
+              <option value="ZYL">Sylhet (ZYL)</option>
+            </select>
+          </div>
+          <div>
+            <label for="to">To</label>
+            <select id="to">
+              <option value="CXB">Cox's Bazar (CXB)</option>
+              <option value="CGP">Chattogram (CGP)</option>
+              <option value="ZYL">Sylhet (ZYL)</option>
+              <option value="SIN">Singapore (SIN)</option>
+              <option value="DXB">Dubai (DXB)</option>
+              <option value="KUL">Kuala Lumpur (KUL)</option>
+              <option value="LHR">London (LHR)</option>
+              <option value="DAC">Dhaka (DAC)</option>
+            </select>
+          </div>
+          <div>
+            <label for="cabin">Cabin Class</label>
+            <select id="cabin">
+              <option value="Economy">Economy (1x)</option>
+              <option value="Business">Business (2.2x)</option>
+              <option value="First Class">Royal First (3.8x)</option>
+            </select>
+          </div>
+          <div>
+            <label for="pax-count">Passengers</label>
+            <select id="pax-count">
+              <option value="1">1 Passenger</option>
+              <option value="2">2 Passengers</option>
+              <option value="3">3 Passengers</option>
+              <option value="4">4 Passengers</option>
+            </select>
+          </div>
+          <div>
+            <label for="pax-name">Lead Passenger</label>
+            <input id="pax-name" type="text" value="Captain Farshid" required />
+          </div>
+          <div>
+            <label for="date">Departure Date</label>
+            <input id="date" type="date" value="2026-12-23" required />
+          </div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;">
+          <button class="btn btn-gold" type="submit">Search Sample Flights &rarr;</button>
+        </div>
+      </form>
+    </div>
+  </header>
+
+  <main>
+    <!-- Active Boarding Pass -->
+    <section id="boarding-pass" class="pass-card" aria-live="polite">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.6rem;">
+        <div>
+          <strong style="font-size:1.15rem;letter-spacing:0.06em;">F&amp;F AIR &bull; PRETEND BOARDING PASS</strong>
+          <div style="font-size:0.78rem;color:#94a3b8;">made by Farshid,F&amp;F &bull; Fictional Demo Pass</div>
+        </div>
+        <div class="no-print" style="display:flex;gap:0.5rem;">
+          <button id="print-btn" class="btn btn-sky" style="padding:0.5rem 0.9rem;font-size:0.82rem;" type="button">Print / Save PDF</button>
+          <span class="pill-gold" style="align-self:center;">Not Real</span>
+        </div>
+      </div>
+
+      <div class="bp-grid">
+        <div class="bp-item"><div class="bp-lbl">Passenger</div><div id="bp-pax" class="bp-val">—</div></div>
+        <div class="bp-item"><div class="bp-lbl">Flight</div><div id="bp-flight" class="bp-val">—</div></div>
+        <div class="bp-item"><div class="bp-lbl">Route</div><div id="bp-route" class="bp-val">—</div></div>
+        <div class="bp-item"><div class="bp-lbl">Cabin &amp; Pax</div><div id="bp-cabin" class="bp-val">—</div></div>
+        <div class="bp-item"><div class="bp-lbl">Terminal</div><div id="bp-terminal" class="bp-val">—</div></div>
+        <div class="bp-item"><div class="bp-lbl">Gate</div><div id="bp-gate" class="bp-val">—</div></div>
+        <div class="bp-item"><div class="bp-lbl">Seat</div><div id="bp-seat" class="bp-val">—</div></div>
+        <div class="bp-item"><div class="bp-lbl">Date &amp; Time</div><div id="bp-time" class="bp-val">—</div></div>
+      </div>
+      <div class="barcode" aria-hidden="true"></div>
+    </section>
+
+    <!-- Flight Results -->
+    <section id="flights" class="panel">
+      <div class="sec-head">
+        <h2>Available Sample Flights</h2>
+        <span style="font-size:0.84rem;color:#94a3b8;">Pick a flight to choose your seat</span>
+      </div>
+      <div id="results" class="results-grid"></div>
+    </section>
+
+    <!-- Live Status Board -->
+    <section id="status-board" class="panel">
+      <div class="sec-head">
+        <h2>Dhaka (DAC) Departure Board</h2>
+        <span class="pill-gold">Sample Schedule</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="board-table">
+          <thead>
+            <tr>
+              <th>Flight</th>
+              <th>Destination</th>
+              <th>Time</th>
+              <th>Terminal / Gate</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>FF 120</strong></td>
+              <td>Cox's Bazar (CXB)</td>
+              <td>12:00 PM</td>
+              <td>Terminal 1 &bull; Gate B4</td>
+              <td><span class="status-pill st-boarding">Featured Noon</span></td>
+            </tr>
+            <tr>
+              <td><strong>FF 208</strong></td>
+              <td>Chattogram (CGP)</td>
+              <td>02:30 PM</td>
+              <td>Terminal 1 &bull; Gate A3</td>
+              <td><span class="status-pill st-ontime">On Time</span></td>
+            </tr>
+            <tr>
+              <td><strong>FF 512</strong></td>
+              <td>Singapore (SIN)</td>
+              <td>06:45 PM</td>
+              <td>Terminal 3 &bull; Gate E2</td>
+              <td><span class="status-pill st-ontime">On Time</span></td>
+            </tr>
+            <tr>
+              <td><strong>FF 880</strong></td>
+              <td>Dubai (DXB)</td>
+              <td>11:15 PM</td>
+              <td>Terminal 3 &bull; Gate F1</td>
+              <td><span class="status-pill st-ontime">Scheduled</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Fleet -->
+    <section id="fleet" class="panel">
+      <div class="sec-head">
+        <h2>F&amp;F Air Fleet</h2>
+      </div>
+      <div class="fleet-grid">
+        <article class="flight-card">
+          <div>
+            <div class="flight-top"><span>SHORT HAUL</span><span>74 SEATS</span></div>
+            <h3 style="margin:0.4rem 0;font-size:1.1rem;">F&amp;F Dash-Q8</h3>
+            <p class="meta">Built for fast domestic hops between Dhaka, Chattogram, Cox's Bazar, and Sylhet.</p>
+          </div>
+        </article>
+        <article class="flight-card">
+          <div>
+            <div class="flight-top"><span>REGIONAL JET</span><span>186 SEATS</span></div>
+            <h3 style="margin:0.4rem 0;font-size:1.1rem;">F&amp;F SkyJet A320</h3>
+            <p class="meta">Fictional cabin featuring complimentary mango juice, Wi-Fi, and panoramic windows.</p>
+          </div>
+        </article>
+        <article class="flight-card">
+          <div>
+            <div class="flight-top"><span>LONG HAUL</span><span>310 SEATS</span></div>
+            <h3 style="margin:0.4rem 0;font-size:1.1rem;">F&amp;F DreamLiner 787</h3>
+            <p class="meta">Flagship wide-body jet serving Singapore, Dubai, Kuala Lumpur, and London.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Saved Passes -->
+    <section id="saved-trips" class="panel">
+      <div class="sec-head">
+        <h2>My Saved Pretend Passes</h2>
+        <button id="clear-saved" class="btn btn-ghost" style="padding:0.45rem 0.85rem;font-size:0.8rem;" type="button">Clear History</button>
+      </div>
+      <div id="saved-list" class="saved-list"></div>
+    </section>
+  </main>
+
+  <footer>
+    F&amp;F Air (Fictional Airline Demo) &bull; made by Farshid,F&amp;F
+  </footer>
+
+  <!-- Seat Picker Modal -->
+  <div id="seat-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="seat-title">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3 id="seat-title" style="margin:0;color:#ffffff;">Select Your Seat</h3>
+        <button id="close-seat" class="btn btn-ghost" style="padding:0.35rem 0.7rem;font-size:0.8rem;" type="button">Close</button>
+      </div>
+      <div class="seat-legend">
+        <span>&#9632; Blue = Available</span>
+        <span style="color:#facc15;">&#9632; Gold = Selected</span>
+        <span style="color:#64748b;">&#9632; Gray = Taken</span>
+      </div>
+      <div id="seat-grid" class="seat-grid"></div>
+      <button id="confirm-seat" class="btn btn-gold" style="width:100%;" type="button">Confirm Seat &amp; Issue Pass</button>
+    </div>
+  </div>
+
+  <script>
+    const SAVE_KEY = "ff_air_passes_v1";
+
+    const schedules = [
+      { code: "FF 120", depart: "12:00 PM", arrive: "01:05 PM", plane: "F&F SkyJet A320", baseFare: 4800, terminal: "Terminal 1", gate: "B4", featured: true },
+      { code: "FF 101", depart: "08:15 AM", arrive: "09:20 AM", plane: "F&F Dash-Q8", baseFare: 4500, terminal: "Terminal 1", gate: "A2", featured: false },
+      { code: "FF 309", depart: "06:10 PM", arrive: "07:15 PM", plane: "F&F SkyJet A320", baseFare: 4900, terminal: "Terminal 2", gate: "C1", featured: false },
+      { code: "FF 777", depart: "10:30 PM", arrive: "11:35 PM", plane: "F&F DreamLiner 787", baseFare: 5300, terminal: "Terminal 2", gate: "D5", featured: false }
+    ];
+
+    const classMult = { "Economy": 1, "Business": 2.2, "First Class": 3.8 };
+    const routeMult = { DAC: 1, CGP: 1, CXB: 1, ZYL: 1, SIN: 6.5, DXB: 8.5, KUL: 6.0, LHR: 14.5 };
+
+    let pendingFlight = null;
+    let selectedSeat = "4A";
+
+    function updateClock() {
+      try {
+        const now = new Date().toLocaleTimeString("en-US", {
+          timeZone: "Asia/Dhaka",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit"
+        });
+        document.getElementById("dhaka-clock").textContent = `Dhaka (UTC+6): ${now}`;
+      } catch (e) {}
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    function loadPasses() {
+      try {
+        return JSON.parse(localStorage.getItem(SAVE_KEY)) || [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function savePassRecord(rec) {
+      try {
+        const list = loadPasses();
+        list.unshift(rec);
+        localStorage.setItem(SAVE_KEY, JSON.stringify(list.slice(0, 8)));
+      } catch (e) {}
+      renderSavedPasses();
+    }
+
+    function renderSavedPasses() {
+      const box = document.getElementById("saved-list");
+      const list = loadPasses();
+      if (!list.length) {
+        box.innerHTML = '<div class="saved-row"><span style="color:#94a3b8;">No saved passes yet — pick a flight above to issue your first pass!</span></div>';
+        return;
+      }
+      box.innerHTML = "";
+      list.forEach((p) => {
+        const row = document.createElement("div");
+        row.className = "saved-row";
+        row.innerHTML = `
+          <span><strong>${p.code}</strong> (${p.route}) &bull; ${p.pax} &bull; Seat <strong>${p.seat}</strong></span>
+          <span style="color:#facc15;font-weight:800;">${p.date} &bull; ${p.depart}</span>
+        `;
+        box.appendChild(row);
+      });
+    }
+
+    function openSeatPicker(flightObj) {
+      pendingFlight = flightObj;
+      selectedSeat = "4A";
+      const grid = document.getElementById("seat-grid");
+      grid.innerHTML = "";
+      const taken = new Set(["1B", "2C", "3A", "3D", "5B", "6C"]);
+
+      for (let r = 1; r <= 6; r++) {
+        ["A", "B", "AISLE", "C", "D"].forEach((col) => {
+          if (col === "AISLE") {
+            const aisle = document.createElement("div");
+            aisle.className = "aisle";
+            aisle.textContent = r;
+            grid.appendChild(aisle);
+            return;
+          }
+          const code = `${r}${col}`;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.textContent = code;
+          if (taken.has(code)) {
+            btn.className = "seat-btn taken";
+            btn.disabled = true;
+          } else {
+            btn.className = code === selectedSeat ? "seat-btn selected" : "seat-btn";
+            btn.onclick = () => {
+              selectedSeat = code;
+              grid.querySelectorAll(".seat-btn").forEach((b) => b.classList.remove("selected"));
+              btn.classList.add("selected");
+            };
+          }
+          grid.appendChild(btn);
+        });
+      }
+      document.getElementById("seat-modal").classList.add("open");
+    }
+
+    document.getElementById("close-seat").onclick = () => {
+      document.getElementById("seat-modal").classList.remove("open");
+    };
+
+    document.getElementById("confirm-seat").onclick = () => {
+      if (!pendingFlight) return;
+      document.getElementById("seat-modal").classList.remove("open");
+      const p = pendingFlight;
+      document.getElementById("bp-pax").textContent = p.pax;
+      document.getElementById("bp-flight").textContent = p.code;
+      document.getElementById("bp-route").textContent = p.route;
+      document.getElementById("bp-cabin").textContent = `${p.cabin} (${p.count}x)`;
+      document.getElementById("bp-terminal").textContent = p.terminal;
+      document.getElementById("bp-gate").textContent = p.gate;
+      document.getElementById("bp-seat").textContent = selectedSeat;
+      document.getElementById("bp-time").textContent = `${p.date} • ${p.depart}`;
+
+      const bp = document.getElementById("boarding-pass");
+      bp.classList.add("show");
+      bp.scrollIntoView({ behavior: "smooth", block: "center" });
+
+      savePassRecord({
+        code: p.code,
+        route: p.route,
+        pax: p.pax,
+        seat: selectedSeat,
+        date: p.date,
+        depart: p.depart
+      });
+    };
+
+    document.getElementById("print-btn").onclick = () => window.print();
+    document.getElementById("clear-saved").onclick = () => {
+      try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
+      renderSavedPasses();
+    };
+
+    function renderFlights() {
+      const from = document.getElementById("from").value;
+      const to = document.getElementById("to").value;
+      const cabin = document.getElementById("cabin").value;
+      const count = Number(document.getElementById("pax-count").value) || 1;
+      const pax = document.getElementById("pax-name").value.trim() || "Captain Farshid";
+      const date = document.getElementById("date").value || "2026-12-23";
+
+      const results = document.getElementById("results");
+      results.innerHTML = "";
+
+      if (from === to) {
+        results.innerHTML = '<div class="flight-card"><p class="meta">Choose two different airports to view sample flights.</p></div>';
+        return;
+      }
+
+      const isIntl = Math.max(routeMult[from] || 1, routeMult[to] || 1) > 1;
+      const mult = Math.max(routeMult[from] || 1, routeMult[to] || 1) * (classMult[cabin] || 1) * count;
+
+      schedules.forEach((f) => {
+        const totalFare = Math.round(f.baseFare * mult);
+        const terminal = isIntl ? "Terminal 3 (Intl)" : f.terminal;
+        const plane = isIntl ? "F&F DreamLiner 787" : f.plane;
+        const card = document.createElement("article");
+        card.className = f.featured ? "flight-card featured" : "flight-card";
+        card.innerHTML = `
+          <div>
+            <div class="flight-top">
+              <span>${f.code} &bull; ${plane}</span>
+              ${f.featured ? '<span class="pill-gold">Featured 12:00 PM</span>' : `<span>${terminal}</span>`}
+            </div>
+            <div class="route-row">
+              <span class="airport-code">${from}</span>
+              <span class="flight-line">${f.depart} &rarr; ${f.arrive}</span>
+              <span class="airport-code">${to}</span>
+            </div>
+            <div class="meta">${date} &bull; ${terminal}, Gate ${f.gate} &bull; ${cabin} (${count} pax)</div>
+          </div>
+          <div class="price-row">
+            <span class="fare">&#2547; ${totalFare.toLocaleString()}</span>
+            <button class="btn btn-sky" type="button">Pick Seat &amp; Pass</button>
+          </div>
+        `;
+        card.querySelector("button").onclick = () => openSeatPicker({
+          code: f.code,
+          route: `${from} → ${to}`,
+          pax,
+          cabin,
+          count,
+          terminal,
+          gate: f.gate,
+          date,
+          depart: f.depart
+        });
+        results.appendChild(card);
+      });
+    }
+
+    document.getElementById("search-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      renderFlights();
+    });
+
+    renderFlights();
+    renderSavedPasses();
+  </script>
+</body>
+</html>
